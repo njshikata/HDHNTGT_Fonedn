@@ -1,0 +1,42 @@
+name: fonend_nhug
+description: "Dự án Flutter kết nối Spring Boot Smart Home Security."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.4 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.6
+
+  # 🔥 HTTP / API
+  dio: ^5.4.3
+
+  # 🔐 STORAGE
+  flutter_secure_storage: ^9.0.0   # Mobile + Desktop
+  shared_preferences: ^2.2.2       # Web + fallback
+  # 🎙️ Nghe giọng nói (Speech to Text)
+  speech_to_text: ^6.6.0
+
+  # 🔊 Phát giọng nói (Text to Speech)
+  flutter_tts: ^4.0.2
+
+  # 📅 FORMAT DATE
+  intl: ^0.19.0
+
+  # (OPTIONAL nhưng nên có)
+  provider: ^6.1.2                 # State management nhẹ
+  # get: ^4.6.6                   # nếu bạn thích GetX thì mở dòng này
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
