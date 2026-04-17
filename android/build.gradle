@@ -13,6 +13,15 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+// CHIÊU CUỐI: Ép Java 17 cho tất cả Compile Tasks (Xóa sổ Warning Source 8)
+subprojects {
+    tasks.withType(JavaCompile) {
+        options.compilerArgs << '-Xlint:-options'
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

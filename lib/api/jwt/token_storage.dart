@@ -37,4 +37,20 @@ class TokenStorage {
       await _secure.deleteAll();
     }
   }
+  // TokenStorage.dart
+
+  // 🔥 THÊM HÀM NÀY VÀO TRONG CLASS TokenStorage
+  static Future<List<String>?> getRoles() async {
+    if (kIsWeb) {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getStringList('roles');
+    } else {
+      String? rolesStr = await _secure.read(key: 'roles');
+      if (rolesStr != null && rolesStr.isNotEmpty) {
+        // Biến chuỗi "ADMIN,USER" thành danh sách ["ADMIN", "USER"]
+        return rolesStr.split(',');
+      }
+      return null;
+    }
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fonend_nhug/api/login_register/auth_api.dart';
 import 'package:fonend_nhug/api/login_register/auth_models.dart';
 import 'package:fonend_nhug/screen/HomePage.dart';
+import 'package:fonend_nhug/screen/admin/AdminUserScreen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -22,6 +23,9 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
 
   // Hàm xử lý Đăng nhập
+  // Hàm xử lý Đăng nhập với phân quyền
+  // LoginScreen.dart
+
   void _handleLogin() async {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
@@ -31,19 +35,33 @@ class _LoginScreenState extends State<LoginScreen> {
         _passwordController.text.trim(),
       );
 
-      setState(() => _isLoading = false);
-
       if (success) {
+        // 1. Lấy danh sách quyền của User vừa login
+        List<String> roles = await _authApi.getUserRoles();
+
+        setState(() => _isLoading = false);
         _showSnackBar("Đăng nhập thành công!", Colors.green);
 
-        // 💡 BƯỚC 2: Chuyển đến HomePage và xóa lịch sử các trang trước (để không back lại login được)
         if (mounted) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const HomePage()),
-          );
+          // 2. Logic phân quyền điều hướng
+          if (roles.contains("ADMIN")) {
+            // Nếu là ADMIN -> Vào trang quản lý User
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const AdminUserScreen()),
+                  (route) => false,
+            );
+          } else {
+            // Nếu là USER -> Vào trang chủ điều khiển thiết bị
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const HomePage()),
+                  (route) => false,
+            );
+          }
         }
       } else {
+        setState(() => _isLoading = false);
         _showSnackBar("Sai tài khoản hoặc mật khẩu!", Colors.red);
       }
     }

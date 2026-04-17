@@ -25,7 +25,7 @@ class AppFooter extends StatelessWidget {
         children: [
           _item(0, Icons.home, "Home"),
           _item(1, Icons.settings_remote, "Điều khiển"),
-          _item(2, Icons.warning, "Báo động"),
+          _item(2, Icons.warning, "Chat Bot"),
         ],
       ),
     );

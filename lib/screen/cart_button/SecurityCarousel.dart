@@ -56,11 +56,6 @@ class SecurityCarousel extends StatelessWidget {
                 const SizedBox(width: 12),
                 _item("Báo động Đồ", isAsset, onAssetChanged),
                 const SizedBox(width: 12),
-                // 🔥 ĐÂY RỒI: 2 Checkbox gửi mail bác tìm đây
-                _item("Mail Xâm nhập", isIntruderMail, onIntruderMailChanged),
-                const SizedBox(width: 12),
-                _item("Mail Mất trộm", isAssetMail, onAssetMailChanged),
-                const SizedBox(width: 12),
                 _item("Âm thanh", isSound, onSoundChanged),
               ],
             ),

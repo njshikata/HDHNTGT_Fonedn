@@ -48,4 +48,10 @@ class AuthApi { // Đổi tên class có đuôi _api
     await TokenStorage.logout();
     print("Đã đăng xuất và xóa Token thành công");
   }
+  Future<List<String>> getUserRoles() async {
+    // Logic đọc Token từ SharedPreferences/SecureStorage
+    // Sau đó giải mã JWT hoặc lấy từ UserInfo đã lưu lúc Login
+    final roles = await TokenStorage.getRoles();
+    return roles ?? ["USER"];
+  }
 }
